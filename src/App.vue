@@ -57,6 +57,7 @@ html, body {
   padding: 0;
   width: 100%;
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 #app-root {
@@ -78,6 +79,12 @@ h1, h2, h3, h4, h5, h6 {
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 6%;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1.25rem;
+  }
 }
 
 /* Custom Scrollbar */

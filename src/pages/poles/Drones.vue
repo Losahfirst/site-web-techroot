@@ -1,59 +1,51 @@
 <template>
-  <div class="pole-page drones-page">
+  <div class="pole-page">
     <!-- Hero Section -->
-    <!-- Hero Section -->
-    <section class="hero-v2 internal-hero">
-      <div class="hero-bg-shapes">
-        <div class="hero-grid-pattern"></div>
-        <div class="africa-silhouette-v2"></div>
-        <div class="orange-dot-focus"></div>
-        <div class="dot-green"></div>
-        <div class="dot-blue"></div>
-      </div>
-      
-      <div class="container hero-container">
-        <div class="hero-content-v2">
-          <div class="internal-badge">PÔLE DRONES</div>
-          <h1>
-            Solutions <span class="serif-text">aériennes</span> <br/>
-            & <span class="highlight">innovations drones</span>
-          </h1>
-          <p class="hero-lead">
-            Cartographie de précision, surveillance industrielle et inspection technique par drones professionnels de dernière génération.
+    <section class="pole-hero">
+      <div class="container pole-hero-grid">
+        <div class="pole-hero-content">
+          <span class="pole-badge">PÔLE DRONES · SOLUTIONS &amp; INTÉGRATION SUR-MESURE</span>
+          <h1>Solutions <span class="accent">aériennes</span> &amp; innovations drones</h1>
+          <p class="pole-lead">
+            Missions aériennes de précision et conception sur-mesure de configurations drones, capteurs embarqués et workflows d'inspection adaptés à vos sites.
           </p>
-          <div class="hero-actions-v2">
-            <a href="#services" class="btn-primary-v2">
-              Missions & Services
+          <div class="pole-hero-actions">
+            <a href="#services" class="btn-pole-primary">
+              <span>Missions &amp; Services</span>
               <span class="material-symbols-outlined">south</span>
             </a>
+            <router-link to="/contact" class="btn-pole-outline">
+              Demander un devis
+            </router-link>
           </div>
         </div>
 
-        <div class="hero-image-v2">
-          <div class="image-continuous image-drones"></div>
+        <div class="pole-hero-visual">
+          <img src="/images/poles/drone-cutout.png" alt="Drone professionnel TechRoot" class="hero-cutout" />
         </div>
       </div>
     </section>
 
     <!-- Services Section -->
-    <section class="services-section">
+    <section id="services" class="pole-section white-bg">
       <div class="container">
-        <div class="section-header">
-          <span class="section-badge">Nos Services</span>
-          <h2>Applications <span class="gradient-text">Drones</span></h2>
-          <p>Des solutions aériennes pour tous vos besoins professionnels.</p>
+        <div class="pole-head">
+          <span class="section-eyebrow">Nos Services</span>
+          <h2>Applications Drones</h2>
+          <p>Des solutions aériennes de précision pour tous vos besoins professionnels.</p>
         </div>
-        <div class="services-grid">
-          <div class="service-card" v-for="(service, index) in services" :key="index">
-            <div class="service-icon">
+
+        <div class="cards-grid-4">
+          <div class="pole-card" v-for="(service, index) in services" :key="index">
+            <div class="pole-icon">
               <span class="material-symbols-outlined">{{ service.icon }}</span>
             </div>
             <h3>{{ service.title }}</h3>
             <p>{{ service.description }}</p>
-            <ul class="service-features">
+            <ul class="pole-checklist">
               <li v-for="feature in service.features" :key="feature">
                 <span class="material-symbols-outlined">check_circle</span>
-                {{ feature }}
+                <span>{{ feature }}</span>
               </li>
             </ul>
           </div>
@@ -61,47 +53,52 @@
       </div>
     </section>
 
-    <!-- Showcase Section -->
-    <section class="showcase-section">
-      <div class="container">
-        <div class="showcase-grid">
-          <div class="showcase-content">
-            <span class="section-badge">Technologie de Pointe</span>
-            <h2>Flotte de Drones <span class="gradient-text">Professionnels</span></h2>
-            <p>Nous utilisons les drones les plus avancés du marché pour garantir des résultats de haute qualité.</p>
-            <div class="stats-row">
-              <div class="stat-item">
-                <span class="stat-number">50+</span>
-                <span class="stat-label">Missions réalisées</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-number">10,000+</span>
-                <span class="stat-label">Hectares couverts</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-number">4K</span>
-                <span class="stat-label">Résolution vidéo</span>
-              </div>
+    <!-- Fleet Showcase Section -->
+    <section class="pole-section soft-bg">
+      <div class="container split-showcase">
+        <div class="split-text">
+          <span class="section-eyebrow">Technologie de Pointe</span>
+          <h2>Flotte de Drones Professionnels</h2>
+          <p>
+            Nous déployons des drones industriels haute précision et des pilotes certifiés pour garantir des livrables fiables et exploitables rapidement.
+          </p>
+
+          <div class="stats-row">
+            <div class="stat-tile">
+              <strong>50+</strong>
+              <span>Missions réalisées</span>
+            </div>
+            <div class="stat-tile">
+              <strong>10 000+</strong>
+              <span>Hectares couverts</span>
+            </div>
+            <div class="stat-tile">
+              <strong>4K</strong>
+              <span>Résolution vidéo</span>
             </div>
           </div>
-          <div class="showcase-images">
-            <img src="https://images.unsplash.com/photo-1508444845599-5c89863b1c44?w=600&q=80" alt="Drone en vol" class="img-main" />
-            <img src="https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=400&q=80" alt="Capture drone" class="img-secondary" />
-          </div>
+        </div>
+
+        <div class="split-gallery">
+          <img src="https://images.unsplash.com/photo-1508444845599-5c89863b1c44?w=800&q=80" alt="Drone en vol" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=800&q=80" alt="Capture aérienne drone" loading="lazy" />
         </div>
       </div>
     </section>
 
     <!-- Sectors Section -->
-    <section class="sectors-section">
+    <section class="pole-section white-bg">
       <div class="container">
-        <div class="section-header center">
-          <span class="section-badge">Secteurs d'Application</span>
-          <h2>Industries <span class="gradient-text">Servies</span></h2>
+        <div class="pole-head center">
+          <span class="section-eyebrow">Secteurs d'Application</span>
+          <h2>Industries Servies</h2>
         </div>
-        <div class="sectors-grid">
-          <div class="sector-card" v-for="(sector, index) in sectors" :key="index">
-            <span class="material-symbols-outlined">{{ sector.icon }}</span>
+
+        <div class="cards-grid-3">
+          <div class="sector-tile" v-for="(sector, index) in sectors" :key="index">
+            <div class="pole-icon">
+              <span class="material-symbols-outlined">{{ sector.icon }}</span>
+            </div>
             <h3>{{ sector.title }}</h3>
             <p>{{ sector.description }}</p>
           </div>
@@ -109,21 +106,29 @@
       </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="cta-section">
-      <div class="cta-bg">
-        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80" alt="Technology" />
-        <div class="cta-overlay"></div>
-      </div>
-      <div class="container">
-        <div class="cta-content">
-          <h2>Besoin d'une <span class="gradient-text">Mission Drone</span> ?</h2>
-          <p>Contactez-nous pour discuter de votre projet et obtenir un devis personnalisé.</p>
-          <router-link to="/contact" class="btn btn-primary btn-large">
-            <span class="material-symbols-outlined">arrow_forward</span>
-            Demander un Devis
-          </router-link>
+    <!-- Conception sur-mesure -->
+    <CustomDesignBanner
+      title="Drones, charges utiles &amp; missions sur-mesure"
+      description="Besoin d'un capteur spécifique, d'un protocole d'inspection récurrent ou d'un traitement de données dédié ? Nous concevons votre solution aérienne sur-mesure."
+      :highlights="[
+        'Intégration de capteurs dédiés (thermique, LiDAR, NDVI)',
+        'Plans de vol et livrables SIG / 3D personnalisés',
+        'Accompagnement réglementaire & équipes certifiées'
+      ]"
+      ctaLabel="Concevoir ma mission sur-mesure"
+    />
+
+    <!-- Clean Bottom CTA -->
+    <section class="pole-cta-band">
+      <div class="container pole-cta-inner">
+        <div>
+          <h2>Besoin d'une mission drone ?</h2>
+          <p>Planifions votre cartographie, inspection industrielle ou captation aérienne.</p>
         </div>
+        <router-link to="/contact" class="btn-pole-primary">
+          <span>Planifier une Mission</span>
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </router-link>
       </div>
     </section>
   </div>
@@ -131,12 +136,13 @@
 
 <script setup>
 import { ref } from 'vue'
+import CustomDesignBanner from '../../components/CustomDesignBanner.vue'
 
 const services = ref([
   {
     icon: 'map',
-    title: 'Cartographie Aérienne',
-    description: 'Création de cartes et modèles 3D précis à partir de prises de vues aériennes.',
+    title: 'Cartographie & Topographie',
+    description: 'Relevés aériens haute précision et modélisation 3D de vos terrains.',
     features: ['Orthophotographies HD', 'Modèles 3D & MNT', 'Relevés topographiques']
   },
   {
@@ -148,284 +154,339 @@ const services = ref([
   {
     icon: 'engineering',
     title: 'Inspection Industrielle',
-    description: 'Inspection visuelle d\'infrastructures difficiles d\'accès.',
+    description: 'Inspection visuelle d\'infrastructures difficiles d\'accès en toute sécurité.',
     features: ['Lignes électriques', 'Toitures & Bâtiments', 'Panneaux solaires']
   },
   {
     icon: 'videocam',
-    title: 'Captation Vidéo',
-    description: 'Prises de vues aériennes pour événements et communication.',
-    features: ['Films d\'entreprise', 'Événements', 'Immobilier']
+    title: 'Captation Vidéo 4K',
+    description: 'Prises de vues aériennes pour événements, chantiers et communication.',
+    features: ['Films d\'entreprise', 'Suivi de chantier', 'Immobilier']
   }
 ])
 
 const sectors = ref([
-  { icon: 'construction', title: 'BTP & Construction', description: 'Suivi de chantier et inspection' },
-  { icon: 'agriculture', title: 'Agriculture', description: 'Monitoring des cultures' },
-  { icon: 'solar_power', title: 'Énergie', description: 'Inspection d\'infrastructures' },
-  { icon: 'forest', title: 'Environnement', description: 'Cartographie écologique' },
-  { icon: 'local_police', title: 'Sécurité', description: 'Surveillance de zones' },
-  { icon: 'apartment', title: 'Immobilier', description: 'Photos & vidéos aériennes' }
+  { icon: 'construction', title: 'BTP & Construction', description: 'Suivi de chantier, cubatures et inspection d\'ouvrages.' },
+  { icon: 'agriculture', title: 'Agriculture', description: 'Monitoring des parcelles et suivi phytosanitaire.' },
+  { icon: 'solar_power', title: 'Énergie', description: 'Inspection de lignes, postes électriques et parcs solaires.' },
+  { icon: 'forest', title: 'Environnement', description: 'Cartographie écologique et suivi des zones naturelles.' },
+  { icon: 'local_police', title: 'Sécurité', description: 'Surveillance périmétrique et contrôle de sites isolés.' },
+  { icon: 'apartment', title: 'Immobilier', description: 'Valorisation foncière, photos et vidéos aériennes.' }
 ])
 </script>
 
 <style scoped>
-/* Modern Minimalist Styles for Poles */
-.hero-modern {
-  position: relative;
-  min-height: 60vh;
-  background-color: var(--waymo-dark);
-  background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1280&q=80');
-  background-size: cover;
-  background-position: center;
+.pole-page {
+  background: #ffffff;
+  color: #1e293b;
+}
+
+.pole-hero {
+  background: linear-gradient(100deg, #0d131a 0%, #161f2c 55%, #1e293b 100%);
+  color: #ffffff;
+  padding: 136px 0 88px;
+}
+
+.pole-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.pole-badge {
+  display: inline-block;
+  color: var(--waymo-blue);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.pole-hero-content h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.3rem, 4.4vw, 3.8rem);
+  line-height: 1.08;
+  color: #ffffff;
+  margin-bottom: 1.25rem;
+}
+
+.pole-hero-content .accent {
+  color: var(--waymo-blue);
+}
+
+.pole-lead {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 540px;
+  margin-bottom: 2.25rem;
+}
+
+.pole-hero-actions {
   display: flex;
   align-items: center;
-  padding-top: 100px;
-  color: white;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 100%);
-}
-
-.hero-container {
-  position: relative;
-  z-index: 1;
-}
-
-.hero-badge, .internal-badge {
-  display: inline-block;
-  background: rgba(255, 255, 255, 0.1);
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  margin-bottom: 1.5rem;
-}
-
-.hero-content h1, .hero-content-v2 h1 {
-  font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  line-height: 1.1;
-  margin-bottom: 1.5rem;
-  color: white;
-}
-
-.primary-text, .highlight, .gradient-text {
-  color: var(--waymo-blue);
-  background: none;
-  -webkit-text-fill-color: initial;
-}
-
-.hero-lead {
-  font-size: 1.25rem;
-  color: rgba(255, 255, 255, 0.8);
-  max-width: 600px;
-  margin-bottom: 2.5rem;
-  line-height: 1.6;
-}
-
-.cta-modern, .btn-primary-v2 {
+.btn-pole-primary {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.55rem;
+  padding: 0.85rem 1.85rem;
+  border-radius: 9999px;
   background: var(--waymo-blue);
-  color: white;
-  padding: 14px 28px;
-  border-radius: 8px;
-  font-weight: 600;
+  color: #ffffff;
   text-decoration: none;
-  transition: background 0.3s ease;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-/* Base Sections */
-section { padding: 5rem 0; }
-.container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
-
-.section-header { margin-bottom: 3rem; max-width: 700px; }
-.section-header.center { text-align: center; margin-left: auto; margin-right: auto; }
-.section-header h2 { font-family: var(--font-heading); font-size: 2.5rem; color: var(--waymo-text-dark); margin-bottom: 1rem; }
-.section-header p { color: #64748b; font-size: 1.1rem; line-height: 1.6; }
-
-/* Grid Systems */
-.services-grid, .tech-grid, .process-grid, .applications-grid, .features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
+.btn-pole-primary:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
 }
 
-/* Cards */
-.service-card, .process-card, .application-card {
-  background: white;
-  padding: 2.5rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-  border: 1px solid #f1f5f9;
-  transition: transform 0.3s ease;
+.btn-pole-outline {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.83rem 1.7rem;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
 }
 
-.service-card:hover, .application-card:hover { transform: translateY(-5px); }
+.btn-pole-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
 
-.service-icon, .feature-icon {
-  width: 50px;
-  height: 50px;
-  background: rgba(255, 107, 0, 0.1);
-  color: var(--waymo-blue);
-  border-radius: 12px;
+.pole-hero-visual {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1.5rem;
 }
 
-.service-card h3, .process-card h3, .application-card h4 {
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
-  margin-bottom: 1rem;
-  color: var(--waymo-text-dark);
+.hero-cutout {
+  max-width: 100%;
+  max-height: 360px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.55));
 }
 
-.service-card p, .process-card p, .application-card p {
-  color: #64748b;
-  margin-bottom: 1.5rem;
-  line-height: 1.6;
+.pole-section {
+  padding: 80px 0;
 }
 
-/* Features List */
-.service-features { list-style: none; padding: 0; }
-.service-features li { display: flex; align-items: center; gap: 8px; color: #475569; margin-bottom: 8px; font-size: 0.95rem; }
-.service-features .material-symbols-outlined { font-size: 16px; color: var(--waymo-blue); }
+.white-bg { background: #ffffff; }
+.soft-bg { background: #f4f7f8; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
 
-/* Modals */
-.modal-overlay {
-  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-  background: rgba(15,23,42,0.8); backdrop-filter: blur(5px);
-  z-index: 1000; display: flex; align-items: center; justify-content: center;
-}
-.modal-content {
-  background: white; border-radius: 16px; width: 90%; max-width: 800px;
-  max-height: 90vh; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr;
-}
-.modal-close { position: absolute; top: 20px; right: 20px; background: white; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-.modal-image img { width: 100%; height: 100%; object-fit: cover; }
-.modal-body { padding: 3rem; }
-.modal-icon { width: 60px; height: 60px; background: rgba(255, 107, 0, 0.1); color: var(--waymo-blue); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
-.modal-body h2 { font-family: var(--font-heading); font-size: 2rem; color: var(--waymo-text-dark); margin-bottom: 1rem; }
-.modal-description { color: #64748b; font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem; }
-
-/* Responsive */
-@media (max-width: 768px) {
-  .hero-modern, .hero-v2 { padding-top: 80px; }
-  .hero-content h1, .hero-content-v2 h1 { font-size: 2.2rem; }
-  .section-header h2 { font-size: 2rem; }
-  .modal-content, .hero-container { grid-template-columns: 1fr; }
-  .modal-image { height: 200px; }
+.pole-head {
+  max-width: 680px;
+  margin-bottom: 3rem;
 }
 
-/* Overrides for Legacy Templates */
-/* Hero Section Overrides */
-.internal-hero { min-height: 70vh; padding-top: 100px; display: flex; align-items: center; }
+.pole-head.center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
 
-.hero-content-v2 { position: relative; z-index: 5; }
-.hero-content-v2 h1 { font-family: var(--font-heading); font-size: 4rem; color: #ffffff; line-height: 1.1; margin: 1.5rem 0; }
-.hero-content-v2 .highlight { color: var(--waymo-blue); }
-
-.internal-badge {
+.section-eyebrow {
   display: inline-block;
-  color: var(--waymo-blue);
-  font-weight: 700;
+  color: #007d82;
+  font-size: 0.78rem;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.85rem;
-  padding: 0.5rem 0;
-  margin-bottom: 1rem;
+  margin-bottom: 0.55rem;
 }
 
-.hero-image-v2 {
-  position: relative;
-  z-index: 5;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.image-continuous {
-  width: 100%;
-  aspect-ratio: 1;
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-  border-radius: 24px;
-}
-
-.image-drones {
-  background-image: url('https://us.123rf.com/450wm/anatolir/anatolir1808/anatolir180800116/112307458-contr%C3%B4lez-le-drone-sur-l-arri%C3%A8re-plan-du-pad-illustration-plate-du-drone-de-contr%C3%B4le-sur-fond-de.jpg?ver=6');
-}
-
-@media (max-width: 1024px) {
-  .hero-container { grid-template-columns: 1fr; text-align: center; }
-  .hero-image-v2 { justify-content: center; margin-bottom: 2rem; order: -1; }
-  .hero-content-v2 h1 { font-size: 2.5rem; }
-}
-
-
-/* Additional Grids and Cards Fixes */
-.sectors-grid, .showcase-grid, .process-timeline, .tools-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
-}
-
-.sector-card, .showcase-card, .process-step, .tool-card, .feature-item {
-  background: white;
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-  border: 1px solid #f1f5f9;
-  transition: transform 0.3s ease;
-}
-
-.sector-card:hover, .process-step:hover, .feature-item:hover {
-  transform: translateY(-5px);
-}
-
-.sector-card .material-symbols-outlined, .feature-icon .material-symbols-outlined {
-  font-size: 2.5rem;
-  color: var(--waymo-blue);
-  margin-bottom: 1rem;
-}
-
-.sector-card h3, .process-step h4, .feature-text h4 {
+.pole-head h2,
+.split-text h2 {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
-  margin-bottom: 0.5rem;
-  color: var(--waymo-text-dark);
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  color: #0f172a;
+  margin-bottom: 0.75rem;
 }
 
-.sector-card p, .process-step p, .feature-text p {
-  color: #64748b;
+.pole-head p,
+.split-text p {
+  font-size: 1rem;
   line-height: 1.6;
+  color: #475569;
 }
 
-.showcase-images img, .features-image img {
-  width: 100%;
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+.cards-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.cards-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.pole-card,
+.sector-tile {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.85rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.pole-card:hover,
+.sector-tile:hover {
+  transform: translateY(-4px);
+  border-color: #cbd5e1;
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.06);
+}
+
+.pole-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 107, 0, 0.1);
+  color: var(--waymo-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.pole-card h3,
+.sector-tile h3 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: #0f172a;
+  margin-bottom: 0.6rem;
+}
+
+.pole-card p,
+.sector-tile p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #475569;
+  margin-bottom: 1.1rem;
+}
+
+.sector-tile p {
+  margin-bottom: 0;
+}
+
+.pole-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pole-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: #334155;
+}
+
+.pole-checklist .material-symbols-outlined {
+  font-size: 1rem;
+  color: #007d82;
+}
+
+.split-showcase {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3rem;
+  align-items: center;
 }
 
 .stats-row {
-  display: flex; gap: 2rem; margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
 }
-.stat-item {
-  display: flex; flex-direction: column;
+
+.stat-tile {
+  background: #ffffff;
+  border: 1px solid #d5e0e5;
+  border-radius: 12px;
+  padding: 1.15rem 1rem;
 }
-.stat-number { font-size: 2rem; font-weight: bold; color: var(--waymo-blue); }
-.stat-label { color: #64748b; }
-.step-number { font-size: 3rem; font-weight: bold; color: var(--waymo-blue); opacity: 0.2; margin-bottom: -1rem; }
 
+.stat-tile strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  color: var(--waymo-blue);
+}
 
+.stat-tile span {
+  font-size: 0.82rem;
+  color: #64748b;
+  font-weight: 600;
+}
 
+.split-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.split-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
+}
+
+.pole-cta-band {
+  background: #edf2f4;
+  border-top: 1px solid #d5e0e5;
+  padding: 4rem 0;
+}
+
+.pole-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.pole-cta-inner h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  color: #0f172a;
+  margin-bottom: 0.35rem;
+}
+
+.pole-cta-inner p {
+  color: #475569;
+  font-size: 0.98rem;
+}
+
+@media (max-width: 1024px) {
+  .pole-hero { padding: 112px 0 64px; }
+  .pole-hero-grid,
+  .cards-grid-4,
+  .cards-grid-3,
+  .split-showcase,
+  .split-gallery,
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+}
 </style>

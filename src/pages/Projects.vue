@@ -4,7 +4,7 @@
     <section class="hero-section">
       <div class="container hero-container">
         <div class="hero-content">
-          <div class="hero-badge">Nos Réalisations</div>
+          <div class="hero-badge">Nos Solutions</div>
           <h1>Des solutions <span class="blue-text">concrètes</span> pour un impact réel</h1>
           <p class="hero-sub">
             Découvrez comment nous transformons les défis technologiques en opportunités de croissance pour nos partenaires.
@@ -12,6 +12,43 @@
         </div>
         <div class="hero-image-wrapper">
           <div class="projects-hero-img"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Software Products Section -->
+    <section class="flagship-products-section">
+      <div class="container">
+        <div class="flagship-header">
+          <span class="flagship-eyebrow">Produits TechRoot</span>
+          <h2>Nos logiciels métiers prêts au déploiement</h2>
+          <p>Cliquez sur une solution pour explorer ses fonctionnalités, ses captures d'écran et ses différentes versions.</p>
+        </div>
+
+        <div class="flagship-grid">
+          <router-link
+            v-for="prod in flagshipProducts"
+            :key="prod.slug"
+            :to="'/solutions/' + prod.slug"
+            class="flagship-card"
+            
+          >
+            <div class="flagship-card-top">
+              <div class="flagship-logo" :class="{ 'logo-light-bg': prod.logoDarkBg }">
+                <img :src="prod.logo" :alt="'Logo ' + prod.name" />
+              </div>
+              <span class="flagship-versions-pill">{{ prod.versions.length }} versions</span>
+            </div>
+
+            <span class="flagship-cat">{{ prod.category }}</span>
+            <h3>{{ prod.name }}</h3>
+            <p>{{ prod.shortDesc }}.</p>
+
+            <div class="flagship-card-footer">
+              <span>Voir la fiche complète</span>
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </div>
+          </router-link>
         </div>
       </div>
     </section>
@@ -99,6 +136,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { products as flagshipProducts } from '../data/products'
 
 const activeFilter = ref('all')
 
@@ -119,7 +157,7 @@ const projects = ref([
     categoryId: 'hardware',
     client: 'DJOLI',
     year: '2024',
-    image: 'https://image.pitchbook.com/uFEF0Rrz4GPOM9wx3i7VjnhCRCn1716284331796_200x200',
+    image: '/images/hardware/balance-connectee.jpg',
     tags: ['IoT', 'Électronique']
   },
   {
@@ -399,8 +437,149 @@ section { padding: 100px 0; }
 .modal-tags { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
 .modal-tags span { font-size: 0.85rem; color: #636366; }
 
+/* Flagship Software Products Section */
+.flagship-products-section {
+  background: #ffffff;
+  padding: 85px 0 70px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.flagship-header {
+  max-width: 720px;
+  margin-bottom: 3rem;
+}
+
+.flagship-eyebrow {
+  display: inline-block;
+  color: var(--waymo-blue);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.6rem;
+}
+
+.flagship-header h2 {
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+}
+
+.flagship-header p {
+  color: #475569;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.flagship-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.flagship-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  border-radius: 22px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  text-decoration: none;
+  color: #0f172a;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.flagship-card:hover {
+  transform: translateY(-6px);
+  background: #ffffff;
+  border-color: var(--waymo-blue);
+  box-shadow: 0 22px 45px rgba(15, 23, 42, 0.08);
+}
+
+.flagship-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.flagship-logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flagship-logo.logo-light-bg {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 6px;
+}
+
+.flagship-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.flagship-versions-pill {
+  padding: 0.28rem 0.7rem;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.flagship-cat {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--waymo-blue);
+  margin-bottom: 0.45rem;
+}
+
+.flagship-card h3 {
+  font-size: 1.4rem;
+  color: #0f172a;
+  margin-bottom: 0.6rem;
+}
+
+.flagship-card p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #475569;
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+
+.flagship-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--waymo-blue);
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.flagship-card-footer .material-symbols-outlined {
+  font-size: 1.15rem;
+  transition: transform 0.25s ease;
+}
+
+.flagship-card:hover .flagship-card-footer .material-symbols-outlined {
+  transform: translateX(4px);
+}
+
 @media (max-width: 1024px) {
-  .hero-container, .projects-waymo-grid, .modal-content { grid-template-columns: 1fr; }
+  .hero-container, .projects-waymo-grid, .modal-content, .flagship-grid { grid-template-columns: 1fr; }
   .circular-mask { width: 300px; }
   .hero-content { text-align: center; }
   .hero-image-wrapper { justify-content: center; margin-top: 3rem; }

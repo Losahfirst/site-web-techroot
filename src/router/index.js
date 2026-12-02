@@ -6,6 +6,13 @@ import About from '../pages/About.vue'
 import Projects from '../pages/Projects.vue'
 import Contact from '../pages/Contact.vue'
 import Careers from '../pages/Careers.vue'
+import ProductDetail from '../pages/ProductDetail.vue'
+import HardwareDetail from '../pages/HardwareDetail.vue'
+import UseCaseDetail from '../pages/UseCaseDetail.vue'
+import Login from '../pages/Login.vue'
+import LicenceCheckout from '../pages/LicenceCheckout.vue'
+import Account from '../pages/Account.vue'
+import Cloud from '../pages/Cloud.vue'
 
 // Pôles
 import PoleHardware from '../pages/poles/Hardware.vue'
@@ -35,7 +42,49 @@ const routes = [
         path: '/projets',
         name: 'Projects',
         component: Projects,
-        meta: { title: 'Nos Projets - TechRoot Group' }
+        meta: { title: 'Nos Solutions - TechRoot Group' }
+    },
+    {
+        path: '/solutions/:slug',
+        name: 'ProductDetail',
+        component: ProductDetail,
+        meta: { title: 'Solution - TechRoot Group' }
+    },
+    {
+        path: '/hardware/:slug',
+        name: 'HardwareDetail',
+        component: HardwareDetail,
+        meta: { title: 'Hardware & IoT - TechRoot Group' }
+    },
+    {
+        path: '/cas-usage/:slug',
+        name: 'UseCaseDetail',
+        component: UseCaseDetail,
+        meta: { title: "Cas d'usage - TechRoot Group" }
+    },
+    {
+        path: '/connexion',
+        name: 'Login',
+        component: Login,
+        meta: { title: 'Se connecter - TechRoot Group' }
+    },
+    {
+        path: '/licence',
+        name: 'LicenceCheckout',
+        component: LicenceCheckout,
+        meta: { title: 'Acheter une licence - TechRoot Group' }
+    },
+    {
+        path: '/compte',
+        name: 'Account',
+        component: Account,
+        meta: { title: 'Mon compte & Licences - TechRoot Group' }
+    },
+    {
+        path: '/cloud',
+        name: 'Cloud',
+        component: Cloud,
+        meta: { title: 'TechRoot Cloud - Accès SaaS à distance' }
     },
     {
         path: '/contact',

@@ -1,45 +1,95 @@
 <template>
-  <div class="pole-page-modern">
-    <!-- Minimalist Split Hero Section -->
-    <section class="hero-section">
-      <div class="container hero-container">
-        <div class="hero-content">
-          <div class="hero-badge">PÔLE SOFTWARE</div>
-          <h1>Développement & <br/> <span class="blue-text">solutions intelligentes</span></h1>
-          <p class="hero-sub">
-            Applications sur-mesure, plateformes cloud et solutions digitales innovantes conçues pour la performance et l'évolutivité.
+  <div class="pole-page">
+    <!-- Hero Section -->
+    <section class="pole-hero">
+      <div class="container pole-hero-grid">
+        <div class="pole-hero-content">
+          <span class="pole-badge">PÔLE SOFTWARE · DÉVELOPPEMENT SUR-MESURE</span>
+          <h1>Développement &amp; <span class="accent">solutions intelligentes</span></h1>
+          <p class="pole-lead">
+            Suites prêtes à l'emploi et conception sur-mesure d'applications web, mobiles, desktop, ERP et plateformes IA adaptées à vos processus métier.
           </p>
-          <div class="hero-actions">
-            <a href="#services" class="cta-circle-btn">
-              <span>Services</span>
+          <div class="pole-hero-actions">
+            <a href="#solutions" class="btn-pole-primary">
+              <span>Nos Logiciels</span>
               <span class="material-symbols-outlined">south</span>
             </a>
+            <router-link to="/contact" class="btn-pole-outline">
+              Projet sur-mesure
+            </router-link>
           </div>
         </div>
-        <div class="hero-image-wrapper">
-          <div class="software-hero-img"></div>
+
+        <div class="pole-hero-visual">
+          <div class="software-window">
+            <div class="window-bar">
+              <span></span><span></span><span></span>
+              <small>TechRoot Software Suite</small>
+            </div>
+            <img src="/images/products/boostcamp/dashboard.jpg" alt="Interface logicielle TechRoot" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Software Suites -->
+    <section id="solutions" class="pole-section soft-bg">
+      <div class="container">
+        <div class="pole-head">
+          <span class="section-eyebrow">Écosystème Logiciel</span>
+          <h2>Nos Suites &amp; Plateformes</h2>
+          <p>Téléchargez nos applications ou activez votre licence directement en ligne.</p>
+        </div>
+
+        <div class="suites-grid">
+          <router-link
+            v-for="product in products"
+            :key="product.slug"
+            :to="`/solutions/${product.slug}`"
+            class="suite-card"
+          >
+            <div class="suite-top">
+              <div class="suite-logo" :class="{ dark: product.logoDarkBg }">
+                <img :src="product.logo" :alt="product.name" />
+              </div>
+              <span class="suite-cat">{{ product.category }}</span>
+            </div>
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.tagline }}</p>
+            <div class="suite-footer">
+              <span class="suite-link">
+                Voir le produit
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </span>
+              <span v-if="product.downloads?.length" class="suite-badge-dl">
+                Windows .exe
+              </span>
+            </div>
+          </router-link>
         </div>
       </div>
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="services-modern">
+    <section id="services" class="pole-section white-bg">
       <div class="container">
-        <div class="section-header">
-          <h2>Solutions Logicielles <span class="primary-text">Complètes</span></h2>
-          <p>De la conception à la maintenance, nous développons des solutions adaptées à vos besoins.</p>
+        <div class="pole-head">
+          <span class="section-eyebrow">Sur-Mesure</span>
+          <h2>Solutions Logicielles Complètes</h2>
+          <p>De la conception à la maintenance, nous développons des applications adaptées à vos métiers.</p>
         </div>
-        <div class="services-grid">
-          <div class="service-card" v-for="(service, index) in services" :key="index">
-            <div class="service-icon">
+
+        <div class="cards-grid-4">
+          <div class="pole-card" v-for="(service, index) in services" :key="index">
+            <div class="pole-icon">
               <span class="material-symbols-outlined">{{ service.icon }}</span>
             </div>
             <h3>{{ service.title }}</h3>
             <p>{{ service.description }}</p>
-            <ul class="service-features">
+            <ul class="pole-checklist">
               <li v-for="feature in service.features" :key="feature">
-                <span class="material-symbols-outlined">check</span>
-                {{ feature }}
+                <span class="material-symbols-outlined">check_circle</span>
+                <span>{{ feature }}</span>
               </li>
             </ul>
           </div>
@@ -48,18 +98,20 @@
     </section>
 
     <!-- Tech Stack Section -->
-    <section class="tech-modern">
+    <section class="pole-section soft-bg">
       <div class="container">
-        <div class="section-header center">
-          <h2>Notre Stack <span class="primary-text">Technique</span></h2>
-          <p>Les technologies les plus modernes pour des solutions performantes.</p>
+        <div class="pole-head center">
+          <span class="section-eyebrow">Technologies</span>
+          <h2>Notre Stack Technique</h2>
+          <p>Des technologies éprouvées pour des applications rapides, fiables et évolutives.</p>
         </div>
+
         <div class="tech-grid">
           <div class="tech-category" v-for="(category, index) in techStack" :key="index">
             <h3>{{ category.name }}</h3>
             <div class="tech-items">
               <div class="tech-item" v-for="tech in category.items" :key="tech.name">
-                <img :src="tech.logo" :alt="tech.name" class="tech-logo" />
+                <img :src="tech.logo" :alt="tech.name" class="tech-logo" loading="lazy" />
                 <span class="tech-name">{{ tech.name }}</span>
               </div>
             </div>
@@ -69,11 +121,13 @@
     </section>
 
     <!-- Process Section -->
-    <section class="process-modern">
+    <section class="pole-section white-bg">
       <div class="container">
-        <div class="section-header center">
-          <h2>Processus de <span class="primary-text">Développement</span></h2>
+        <div class="pole-head center">
+          <span class="section-eyebrow">Méthodologie</span>
+          <h2>Processus de Développement</h2>
         </div>
+
         <div class="process-grid">
           <div class="process-card" v-for="(step, index) in process" :key="index">
             <div class="process-number">{{ String(index + 1).padStart(2, '0') }}</div>
@@ -83,36 +137,69 @@
         </div>
       </div>
     </section>
+
+    <!-- Conception sur-mesure -->
+    <CustomDesignBanner
+      title="Un logiciel conçu sur-mesure pour votre métier"
+      description="Au-delà de nos suites prêtes à l'emploi, nous développons des applications web, mobiles, desktop et IA entièrement personnalisées autour de vos workflows existants."
+      :highlights="[
+        'Architecture sur-mesure adaptée à vos processus',
+        'Intégration avec vos outils, ERP et capteurs IoT',
+        'Déploiement cloud, on-premise ou mode hors-ligne'
+      ]"
+      ctaLabel="Discuter de mon logiciel sur-mesure"
+    />
+
+    <!-- Clean Bottom CTA -->
+    <section class="pole-cta-band">
+      <div class="container pole-cta-inner">
+        <div>
+          <h2>Besoin d'un logiciel métier ou d'une licence ?</h2>
+          <p>Déployez nos suites prêtes à l'emploi ou construisons votre plateforme sur-mesure.</p>
+        </div>
+        <div class="cta-actions">
+          <router-link to="/licence" class="btn-pole-primary">
+            <span>Acheter une licence</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </router-link>
+          <router-link to="/contact" class="btn-pole-outline">
+            Nous contacter
+          </router-link>
+        </div>
+      </div>
+    </section>
   </div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import CustomDesignBanner from '../../components/CustomDesignBanner.vue'
+import { products } from '../../data/products'
 
 const services = ref([
   {
     icon: 'web',
     title: 'Développement Web',
-    description: 'Sites web modernes, applications web progressives et portails d\'entreprise.',
+    description: "Sites web modernes, applications web progressives et portails d'entreprise.",
     features: ['Sites vitrines & institutionnels', 'Applications web (SPA/PWA)', 'Portails & Intranets']
   },
   {
     icon: 'smartphone',
     title: 'Applications Mobiles',
-    description: 'Applications natives et hybrides pour iOS et Android.',
-    features: ['Apps natives iOS/Android', 'Applications hybrides', 'Applications métier']
+    description: 'Applications natives et hybrides pour iOS, Android et tablettes terrain.',
+    features: ['Apps natives iOS/Android', 'Applications hybrides', 'Applications métier offline']
   },
   {
-    icon: 'shopping_cart',
-    title: 'E-Commerce',
-    description: 'Solutions de commerce en ligne complètes et performantes.',
-    features: ['Boutiques en ligne', 'Marketplaces', 'Paiements intégrés']
+    icon: 'desktop_windows',
+    title: 'Logiciels Desktop & ERP',
+    description: 'Suites Windows haute performance avec synchronisation cloud et licences.',
+    features: ['Installateurs Windows', 'Mode hors-ligne résilient', 'Tableaux de bord temps réel']
   },
   {
     icon: 'api',
     title: 'API & Backend',
-    description: 'Services backend robustes et APIs sécurisées.',
-    features: ['APIs RESTful & GraphQL', 'Microservices', 'Intégrations tierces']
+    description: 'Services backend robustes, APIs sécurisées et intégrations IoT.',
+    features: ['APIs RESTful & GraphQL', 'Microservices', 'Intégrations tierces & IoT']
   }
 ])
 
@@ -156,254 +243,422 @@ const techStack = ref([
 ])
 
 const process = ref([
-  { title: 'Découverte', description: 'Analyse de vos besoins et définition des objectifs du projet.' },
+  { title: 'Découverte', description: 'Analyse de vos besoins métier et définition des objectifs du projet.' },
   { title: 'Conception', description: 'Design UX/UI et architecture technique de la solution.' },
-  { title: 'Développement', description: 'Développement agile avec des sprints et des livraisons régulières.' },
-  { title: 'Tests', description: 'Tests approfondis pour garantir qualité et performance.' },
-  { title: 'Déploiement', description: 'Mise en production et accompagnement au lancement.' },
-  { title: 'Support', description: 'Maintenance évolutive et support technique continu.' }
+  { title: 'Développement', description: 'Développement agile avec des sprints et livraisons régulières.' },
+  { title: 'Tests', description: 'Tests approfondis pour garantir qualité, sécurité et performance.' },
+  { title: 'Déploiement', description: 'Mise en production, formation équipes et accompagnement au lancement.' },
+  { title: 'Support', description: 'Maintenance évolutive, mises à jour et support technique continu.' }
 ])
 </script>
-
 <style scoped>
-/* Hero Section Standardized */
-.hero-section {
-  background-color: var(--waymo-dark);
-  min-height: 70vh;
-  display: flex;
-  align-items: center;
-  padding-top: 140px;
+.pole-page {
+  background: #ffffff;
+  color: #1e293b;
 }
 
-.hero-container {
+.pole-hero {
+  background: linear-gradient(100deg, #0d131a 0%, #161f2c 55%, #1e293b 100%);
+  color: #ffffff;
+  padding: 136px 0 88px;
+}
+
+.pole-hero-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 4rem;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 3.5rem;
   align-items: center;
 }
 
-.hero-content h1 {
-  font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  line-height: 1.1;
-  color: white;
-  margin-bottom: 1.5rem;
-}
-
-.blue-text { color: var(--waymo-blue); }
-
-.hero-badge {
+.pole-badge {
   display: inline-block;
   color: var(--waymo-blue);
-  font-weight: 700;
-  text-transform: uppercase;
+  font-size: 0.82rem;
+  font-weight: 800;
   letter-spacing: 0.1em;
-  font-size: 0.85rem;
+  text-transform: uppercase;
   margin-bottom: 1rem;
 }
 
-.hero-sub {
-  font-size: 1.25rem;
-  color: rgba(255, 255, 255, 0.8);
-  max-width: 600px;
-  margin-bottom: 2.5rem;
-  line-height: 1.6;
+.pole-hero-content h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.3rem, 4.4vw, 3.8rem);
+  line-height: 1.08;
+  color: #ffffff;
+  margin-bottom: 1.25rem;
 }
 
-.cta-circle-btn {
-  display: inline-flex;
-  flex-direction: column;
+.pole-hero-content .accent {
+  color: var(--waymo-blue);
+}
+
+.pole-lead {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 540px;
+  margin-bottom: 2.25rem;
+}
+
+.pole-hero-actions,
+.cta-actions {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn-pole-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.85rem;
+  border-radius: 9999px;
   background: var(--waymo-blue);
-  color: white;
+  color: #ffffff;
   text-decoration: none;
   font-weight: 700;
   font-size: 0.9rem;
-  transition: transform 0.3s;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.cta-circle-btn:hover { transform: scale(1.1); }
-
-.hero-image-wrapper { 
-  display: flex; 
-  justify-content: flex-end;
+.btn-pole-primary:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
 }
 
-.software-hero-img {
-  width: 500px;
-  height: 500px;
-  background-image: url('https://img.freepik.com/vecteurs-premium/outils-essentiels-pour-professionnels-creatifs-kit-conception-complet-pour-flux-travail-modernes_1300528-18276.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  border-radius: 24px;
+.btn-pole-outline {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.83rem 1.7rem;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
 }
 
-@media (max-width: 1024px) {
-  .hero-container {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-  .hero-image-wrapper {
-    justify-content: center;
-    margin-bottom: 2rem;
-    order: -1;
-  }
-  .software-hero-img {
-    width: 100%;
-    max-width: 400px;
-    height: 350px;
-  }
+.btn-pole-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
 }
 
-.cta-modern:hover {
-  background: #0a7350;
+.pole-hero-visual {
+  display: flex;
+  justify-content: center;
 }
 
-/* Sections Common */
-section {
-  padding: 5rem 0;
+.software-window {
+  width: 100%;
+  max-width: 540px;
+  background: #0f172a;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 28px 54px rgba(0, 0, 0, 0.48);
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1rem;
+  background: #1e293b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.section-header {
+.window-bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.window-bar span:nth-child(1) { background: #ef4444; }
+.window-bar span:nth-child(2) { background: #f59e0b; }
+.window-bar span:nth-child(3) { background: #22c55e; }
+
+.window-bar small {
+  margin-left: 0.5rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.software-window img {
+  display: block;
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.pole-section {
+  padding: 5.5rem 0;
+}
+
+.white-bg {
+  background: #ffffff;
+}
+
+.soft-bg {
+  background: #f8fafc;
+}
+
+.pole-head {
+  max-width: 680px;
   margin-bottom: 3rem;
-  max-width: 700px;
 }
 
-.section-header.center {
+.pole-head.center {
   text-align: center;
   margin-left: auto;
   margin-right: auto;
 }
 
-.section-header h2 {
-  font-family: var(--font-heading);
-  font-size: 2.5rem;
-  color: var(--waymo-text-dark);
-  margin-bottom: 1rem;
+.section-eyebrow {
+  display: inline-block;
+  color: #007d82;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
 }
 
-.section-header p {
+.pole-head h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+}
+
+.pole-head p {
   color: #64748b;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   line-height: 1.6;
 }
 
-/* Services Grid */
-.services-modern {
-  background: var(--waymo-light);
-}
-
-.services-grid {
+/* Flagship Software Suites */
+.suites-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
 }
 
-.service-card {
-  background: white;
-  padding: 2.5rem;
+.suite-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.suite-card:hover {
+  transform: translateY(-4px);
+  border-color: #cbd5e1;
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+}
+
+.suite-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.suite-logo {
+  width: 52px;
+  height: 52px;
   border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-  border: 1px solid #f1f5f9;
-  transition: transform 0.3s ease;
-}
-
-.service-card:hover {
-  transform: translateY(-5px);
-}
-
-.service-icon {
-  width: 50px;
-  height: 50px;
-  background: rgba(255, 107, 0, 0.1);
-  color: var(--waymo-blue);
-  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1.5rem;
+  padding: 0.45rem;
 }
 
-.service-card h3 {
+.suite-logo.dark {
+  background: #0f172a;
+  border-color: #0f172a;
+}
+
+.suite-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.suite-cat {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #007d82;
+  background: rgba(0, 125, 130, 0.09);
+  padding: 0.26rem 0.6rem;
+  border-radius: 9999px;
+}
+
+.suite-card h3 {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
-  margin-bottom: 1rem;
-  color: var(--waymo-text-dark);
+  font-size: 1.2rem;
+  color: #0f172a;
+  margin-bottom: 0.45rem;
 }
 
-.service-card p {
+.suite-card p {
+  font-size: 0.9rem;
   color: #64748b;
-  margin-bottom: 1.5rem;
-  line-height: 1.6;
+  line-height: 1.55;
+  margin-bottom: 1.2rem;
+  flex: 1;
 }
 
-.service-features {
-  list-style: none;
-  padding: 0;
-}
-
-.service-features li {
+.suite-footer {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: #475569;
-  margin-bottom: 8px;
-  font-size: 0.95rem;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
-.service-features .material-symbols-outlined {
-  font-size: 16px;
+.suite-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.suite-link .material-symbols-outlined {
+  font-size: 1rem;
   color: var(--waymo-blue);
 }
 
-/* Tech Section */
-.tech-modern {
-  background: white;
+.suite-badge-dl {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #007d82;
+  background: #eaf4f5;
+  border: 1px solid #bae6fd;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
 }
 
+/* Services */
+.cards-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.pole-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.pole-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.07);
+}
+
+.pole-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 107, 0, 0.1);
+  color: var(--waymo-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.15rem;
+}
+
+.pole-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: #0f172a;
+  margin-bottom: 0.6rem;
+}
+
+.pole-card p {
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin-bottom: 1.15rem;
+}
+
+.pole-checklist {
+  list-style: none;
+  padding: 0;
+  margin: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.pole-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.pole-checklist .material-symbols-outlined {
+  font-size: 1rem;
+  color: #007d82;
+}
+
+/* Tech Stack */
 .tech-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 3rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.tech-category {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.5rem;
 }
 
 .tech-category h3 {
   font-family: var(--font-heading);
-  color: var(--waymo-text-dark);
-  border-bottom: 2px solid #f1f5f9;
-  padding-bottom: 10px;
-  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+  color: #0f172a;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .tech-items {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0.65rem;
 }
 
 .tech-item {
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 12px;
+  gap: 0.8rem;
+  padding: 0.65rem 0.75rem;
   background: #f8fafc;
-  border-radius: 8px;
-  transition: background 0.3s ease;
-}
-
-.tech-item:hover {
-  background: #e2e8f0;
+  border-radius: 10px;
 }
 
 .tech-logo {
@@ -413,125 +668,102 @@ section {
 }
 
 .tech-name {
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 0.9rem;
   color: #334155;
 }
 
-/* Process Section */
-.process-modern {
-  background: var(--waymo-light);
-}
-
+/* Process */
 .process-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
 }
 
 .process-card {
-  background: white;
-  padding: 2rem;
-  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.75rem;
   position: relative;
   overflow: hidden;
-  border: 1px solid #f1f5f9;
 }
 
 .process-number {
   font-family: var(--font-heading);
-  font-size: 4rem;
+  font-size: 2.25rem;
   font-weight: 800;
-  color: #f1f5f9;
-  position: absolute;
-  top: -10px;
-  right: -10px;
-  z-index: 0;
-}
-
-.process-card h3, .process-card p {
-  position: relative;
-  z-index: 1;
+  color: var(--waymo-blue);
+  opacity: 0.25;
+  margin-bottom: 0.5rem;
 }
 
 .process-card h3 {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
-  margin-bottom: 10px;
-  color: var(--waymo-text-dark);
+  font-size: 1.15rem;
+  color: #0f172a;
+  margin-bottom: 0.45rem;
 }
 
 .process-card p {
   color: #64748b;
-  line-height: 1.6;
+  font-size: 0.9rem;
+  line-height: 1.55;
 }
 
-/* Mobile Adjustments */
-@media (max-width: 768px) {
-  .hero-modern {
-    padding-top: 80px;
-  }
-  .hero-content h1 {
-    font-size: 2.2rem;
-  }
-  .section-header h2 {
-    font-size: 2rem;
-  }
+/* Bottom CTA Band */
+.pole-cta-band {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 4.5rem 0;
 }
 
-/* Additional Grids and Cards Fixes */
-.sectors-grid, .showcase-grid, .process-timeline, .tools-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+.pole-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 2rem;
-  margin-top: 2rem;
+  flex-wrap: wrap;
 }
 
-.sector-card, .showcase-card, .process-step, .tool-card, .feature-item {
-  background: white;
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-  border: 1px solid #f1f5f9;
-  transition: transform 0.3s ease;
-}
-
-.sector-card:hover, .process-step:hover, .feature-item:hover {
-  transform: translateY(-5px);
-}
-
-.sector-card .material-symbols-outlined, .feature-icon .material-symbols-outlined {
-  font-size: 2.5rem;
-  color: var(--waymo-blue);
-  margin-bottom: 1rem;
-}
-
-.sector-card h3, .process-step h4, .feature-text h4 {
+.pole-cta-inner h2 {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
-  margin-bottom: 0.5rem;
-  color: var(--waymo-text-dark);
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  color: #ffffff;
+  margin-bottom: 0.45rem;
 }
 
-.sector-card p, .process-step p, .feature-text p {
-  color: #64748b;
-  line-height: 1.6;
+.pole-cta-inner p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1rem;
 }
 
-.showcase-images img, .features-image img {
-  width: 100%;
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+@media (max-width: 1100px) {
+  .cards-grid-4,
+  .tech-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-.stats-row {
-  display: flex; gap: 2rem; margin-top: 2rem;
+@media (max-width: 960px) {
+  .pole-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .suites-grid,
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
-.stat-item {
-  display: flex; flex-direction: column;
+
+@media (max-width: 640px) {
+  .pole-hero {
+    padding: 116px 0 64px;
+  }
+  .suites-grid,
+  .cards-grid-4,
+  .tech-grid,
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
 }
-.stat-number { font-size: 2rem; font-weight: bold; color: var(--waymo-blue); }
-.stat-label { color: #64748b; }
-.step-number { font-size: 3rem; font-weight: bold; color: var(--waymo-blue); opacity: 0.2; margin-bottom: -1rem; }
-
-
 </style>
