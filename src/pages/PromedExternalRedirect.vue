@@ -12,10 +12,11 @@
 <script setup>
 import { onMounted } from 'vue'
 
-const promedUrl = import.meta.env.VITE_PROMED_URL || (import.meta.env.DEV ? 'http://localhost:3001' : 'https://promed.techrootgroup.io')
+const rawUrl = import.meta.env.VITE_PROMED_URL || (import.meta.env.DEV ? 'http://localhost:3001' : 'https://promed-biomedi.vercel.app')
+const promedUrl = /^https?:\/\//i.test(rawUrl.trim()) ? rawUrl.trim() : `https://${rawUrl.trim()}`
 
 onMounted(() => {
-  window.location.href = promedUrl
+  window.location.replace(promedUrl)
 })
 </script>
 

@@ -2,6 +2,18 @@
     "buildCommand": "node node_modules/vite/bin/vite.js build",
     "outputDirectory": "dist",
     "framework": null,
+    "redirects": [
+        {
+            "source": "/promed",
+            "destination": "https://promed-biomedi.vercel.app",
+            "permanent": false
+        },
+        {
+            "source": "/solutions/promed",
+            "destination": "https://promed-biomedi.vercel.app",
+            "permanent": false
+        }
+    ],
     "rewrites": [
         {
             "source": "/(.*)",

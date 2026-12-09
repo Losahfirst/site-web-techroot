@@ -145,7 +145,8 @@ const isProductRoute = computed(() => route.path === "/bornes" || route.path ===
 const isScrolled = ref(false)
 const currentYear = computed(() => new Date().getFullYear())
 const isHome = computed(() => route.path === '/')
-const techrootUrl = import.meta.env.VITE_TECHROOT_URL || (import.meta.env.DEV ? 'http://localhost:3000' : 'https://techrootgroup.io')
+const rawTechrootUrl = import.meta.env.VITE_TECHROOT_URL || (import.meta.env.DEV ? 'http://localhost:3000' : 'https://techrootgroup.io')
+const techrootUrl = /^https?:\/\//i.test(rawTechrootUrl.trim()) ? rawTechrootUrl.trim() : `https://${rawTechrootUrl.trim()}`
 
 const onScroll = () => { isScrolled.value = window.scrollY > 40 }
 onMounted(() => window.addEventListener('scroll', onScroll))
