@@ -77,17 +77,17 @@
       <div class="container">
         <div class="promed-banner">
           <div class="promed-banner-content">
-            <span class="promed-eyebrow">Nouveau logiciel de gestion médicale</span>
+            <span class="promed-eyebrow">Solutions Biomédicales</span>
             <h2>
-              Promed<sup>®</sup> Lite<br />
-              La gestion médicale intelligente
+              Promed<sup>®</sup><br />
+              Solutions &amp; équipements biomédicaux
             </h2>
             <p class="promed-subtitle">
-              Centralisez dossiers patients, consultations, visites médicales et cartographie des pathologies en temps réel.
+              Logiciels médicaux, bornes de santé connectées et services biomédicaux dédiés aux centres de santé.
             </p>
-            <button type="button" class="promed-discover-btn" @click="openPromedModal(0)">
-              Découvrir plus
-            </button>
+            <router-link to="/promed" class="promed-discover-btn">
+              Accéder à Promed
+            </router-link>
           </div>
 
           <div class="promed-banner-visual" @click="openPromedModal(0)" role="button" tabindex="0" aria-label="Voir les captures de Promed Lite" @keydown.enter="openPromedModal(0)">
@@ -431,7 +431,7 @@
               <span v-for="feat in promedFeatures" :key="feat">{{ feat }}</span>
             </div>
             <div class="promed-modal-actions">
-              <router-link to="/solutions/promed" class="promed-page-link" @click="closePromedModal">
+              <router-link to="/promed" class="promed-page-link" @click="closePromedModal">
                 Page complète Promed
               </router-link>
               <router-link to="/contact" class="promed-demo-cta" @click="closePromedModal">
@@ -1556,6 +1556,8 @@ section {
 }
 
 .promed-discover-btn {
+  display: inline-block;
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;

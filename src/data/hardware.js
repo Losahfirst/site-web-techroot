@@ -4,21 +4,21 @@ export const hardwareDevices = [
     name: "Promed Borne",
     tag: "Promed Borne",
     tagColor: "#007d82",
-    metaLabel: "Santé IoT",
-    category: "Borne de Santé Connectée",
+    metaLabel: "Biomédical",
+    category: "Borne de Santé Connectée · Promed",
     stageTheme: "studio",
     cardImage: "/images/hardware/promed-borne-angle.jpg",
     poster: "/images/hardware/promed-borne-angle.jpg",
     cardTitle: "Borne de santé autonome avec balance connectée et lecteur NFC",
-    tagline: "Accueil patient automatisé, mesure poids & IMC, lecture de badge NFC/RFID et synchronisation directe avec Promed.",
+    tagline: "Borne de santé connectée Promed : accueil patient automatisé, balance IMC, lecteur NFC/RFID et synchronisation directe.",
     quickSpecs: [
       { icon: "tablet_mac", label: "Écran tactile HD" },
       { icon: "contactless", label: "NFC / RFID" },
       { icon: "monitor_weight", label: "Balance connectée" },
       { icon: "videocam", label: "Caméra HD" }
     ],
-    relatedLabel: "Voir le logiciel Promed",
-    relatedLink: "/solutions/promed",
+    relatedLabel: "Accéder au portail Promed",
+    relatedLink: "/promed",
     media: [
       { label: "Vue 3/4", type: "image", src: "/images/hardware/promed-borne-angle.jpg" },
       { label: "Face", type: "image", src: "/images/hardware/promed-borne-front.jpg" },
@@ -138,69 +138,69 @@ export const hardwareDevices = [
     ]
   },
   {
-    slug: "fulltrack-iot",
-    name: "FullTrack IoT",
-    tag: "FullTrack IoT",
+    slug: "fueltrack-iot",
+    name: "FuelTrack IoT",
+    tag: "FuelTrack IoT",
     tagColor: "#ea580c",
-    metaLabel: "Carburant",
+    metaLabel: "Stations-Service",
     category: "Stations & Pompes Connectées",
     stageTheme: "dark",
-    cardImage: "/images/products/fulltrack/station-skid.jpg",
-    poster: "/images/products/fulltrack/station-skid.jpg",
-    cardTitle: "Stations skid et pompes digitales connectées anti-siphonnage",
-    tagline: "Contrôlez vos cuves diesel/essence, pompes digitales et flottes en temps réel sur sites isolés.",
+    cardImage: "/images/products/fueltrack/station-skid.jpg",
+    poster: "/images/products/fueltrack/station-skid.jpg",
+    cardTitle: "Boîtiers de télé-relève pompes, sondes de cuves et stations skid connectées",
+    tagline: "Connectez vos pompes digitales, pistolets et cuves carburant pour une supervision temps réel et zéro écart de stock.",
     quickSpecs: [
-      { icon: "local_gas_station", label: "Sondes carburant" },
-      { icon: "notifications_active", label: "Anti-siphonnage" },
-      { icon: "badge", label: "RFID véhicule" },
-      { icon: "my_location", label: "Sync FullTrack" }
+      { icon: "local_gas_station", label: "Télé-relève pompes" },
+      { icon: "water_drop", label: "Sondes de cuves" },
+      { icon: "gpp_maybe", label: "Anti-fraude" },
+      { icon: "hub", label: "Sync FuelTrack" }
     ],
-    relatedLabel: "Voir le logiciel FullTrack",
-    relatedLink: "/solutions/fulltrack",
+    relatedLabel: "Voir le logiciel FuelTrack",
+    relatedLink: "/solutions/fueltrack",
     media: [
-      { label: "Station Skid", type: "image", src: "/images/products/fulltrack/station-skid.jpg" },
-      { label: "Pompe Digitale", type: "image", src: "/images/products/fulltrack/pompe-digitale.jpg" }
+      { label: "Station & Cuves", type: "image", src: "/images/products/fueltrack/station-skid.jpg" },
+      { label: "Pompe Digitale", type: "image", src: "/images/products/fueltrack/pompe-digitale.jpg" }
     ],
     features: [
-      { icon: "water_drop", title: "Sondes capacitives haute précision", description: "Mesure continue du niveau de carburant dans vos cuves et réservoirs d'engins." },
-      { icon: "gpp_maybe", title: "Alertes anti-siphonnage", description: "Notification immédiate en cas de baisse anormale ou soutirage non autorisé." },
-      { icon: "local_gas_station", title: "Pompes digitales connectées", description: "Télé-relève automatique des litres distribués à chaque ravitaillement." },
-      { icon: "badge", title: "Autorisation RFID chauffeur", description: "Déblocage de la pompe uniquement sur badge véhicule ou conducteur autorisé." },
-      { icon: "analytics", title: "Bilan entrées / sorties", description: "Réconciliation automatique entre livraisons cuves et consommations par engin." },
-      { icon: "satellite_alt", title: "Connecté FullTrack", description: "Synchronisation native avec la plateforme GPS et télématique FullTrack." }
+      { icon: "local_gas_station", title: "Contrôleurs de pompes digitales", description: "Lecture directe des index, volumes distribués et montants sur chaque pistolet." },
+      { icon: "water_drop", title: "Sondes de jaugeage de cuves", description: "Mesure continue haute précision du niveau de carburant, de la température et des dépotages." },
+      { icon: "gpp_maybe", title: "Détection d'écarts & anti-fraude", description: "Alerte instantanée en cas de fuite, écart de stock ou distribution non autorisée." },
+      { icon: "badge", title: "Identification RFID pompiste & client", description: "Autorisation de distribution par badge pompiste, carte carburant ou bon entreprise." },
+      { icon: "analytics", title: "Réconciliation cuves / pompes", description: "Comparaison automatique entre livraisons citernes, stocks cuves et ventes enregistrées." },
+      { icon: "hub", title: "Connecté à FuelTrack", description: "Synchronisation temps réel avec votre tableau de bord station et multi-stations FuelTrack." }
     ],
     versions: [
       {
-        name: "Module Sonde & GPS",
+        name: "Kit Télé-relève Pompes",
         badge: "Essentiel",
-        subtitle: "Véhicules & groupes électrogènes",
+        subtitle: "Pompes & distributeurs existants",
         features: [
-          "Boîtier GPS industriel TechRoot",
-          "Sonde carburant haute précision",
-          "Alertes de siphonnage temps réel",
-          "Accès plateforme FullTrack"
+          "Boîtier d'acquisition multi-pompes",
+          "Remontée automatique des index et ventes",
+          "Clôture de shifts en temps réel",
+          "Accès plateforme FuelTrack"
         ]
       },
       {
-        name: "Pack Station Skid",
+        name: "Pack Station Complète",
         badge: "Populaire",
         featured: true,
-        subtitle: "Sites miniers, BTP & dépôts",
+        subtitle: "Stations-service & stations skid",
         features: [
-          "Jaugeage électronique de cuves",
-          "Pompe digitale avec lecteur RFID",
-          "Quotas carburant par véhicule",
-          "Rapports automatiques de consommation"
+          "Tout Kit Télé-relève Pompes",
+          "Sondes de jaugeage électronique de cuves",
+          "Lecteurs RFID pompistes & clients",
+          "Réconciliation automatique cuves / pompes"
         ]
       },
       {
-        name: "Pack Multi-dépôts",
+        name: "Pack Réseau Multi-Stations",
         badge: "Enterprise",
-        subtitle: "Groupes pétroliers & multi-sites",
+        subtitle: "Réseaux pétroliers & grands dépôts",
         features: [
-          "Tout Pack Station Skid",
+          "Tout Pack Station Complète",
           "Supervision consolidée multi-stations",
-          "Interconnexion ERP / Finira / BoostCamp",
+          "Interconnexion ERP / Finira",
           "Installation terrain & support 24/7"
         ]
       }

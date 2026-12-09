@@ -132,11 +132,11 @@ const team = ref([
 section { padding: 100px 0; }
 
 .hero-section {
-  background-color: var(--waymo-dark);
-  min-height: 70vh;
+  background: linear-gradient(105deg, #0d131a 0%, #161f2c 55%, #1e293b 100%);
+  min-height: 68vh;
   display: flex;
   align-items: center;
-  padding-top: 140px;
+  padding: 136px 0 80px;
 }
 
 .hero-container {
@@ -172,18 +172,16 @@ section { padding: 100px 0; }
 
 .cta-circle-btn {
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
+  gap: 0.5rem;
+  padding: 0.85rem 1.8rem;
+  border-radius: 9999px;
   background: var(--waymo-blue);
   color: white;
   text-decoration: none;
   font-weight: 700;
-  font-size: 0.9rem;
-  transition: transform 0.3s;
+  font-size: 0.92rem;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .cta-circle-btn:hover { transform: scale(1.1); }
@@ -194,9 +192,11 @@ section { padding: 100px 0; }
 }
 
 .about-hero-img {
-  width: 500px;
-  height: 500px;
-  background-image: url('https://thumbs.dreamstime.com/b/construction-pc-avec-mat%C3%A9riel-%C3%A9lectronique-pi%C3%A8ces-et-composants-conception-bo%C3%AEtier-de-carte-m%C3%A8re-la-m%C3%A9moire-ram-l-ordinateur-260201391.jpg');
+  width: 100%;
+  max-width: 500px;
+  height: 360px;
+  box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+  background-image: url('/images/about-techroot-split.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -217,15 +217,15 @@ section { padding: 100px 0; }
 .story-text p { font-size: 1.25rem; color: #636366; line-height: 1.6; margin-bottom: 1.5rem; }
 
 .story-stats { display: grid; gap: 2rem; }
-.stat-item { border-left: 4px solid var(--waymo-blue); padding-left: 2rem; }
+.stat-item { border-left: 4px solid #007d82; padding-left: 2rem; }
 .stat-num { display: block; font-size: 3rem; font-weight: 800; color: var(--waymo-dark); }
 .stat-label { color: #636366; font-weight: 600; }
 
 /* Mission */
-.mission-section-waymo { background: var(--waymo-blue); color: white; }
+.mission-section-waymo { background: linear-gradient(115deg, #0d131a 0%, #162231 58%, #0d3b42 100%); color: white; }
 .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
-.mission-card-waymo { padding: 4rem; background: rgba(255,255,255,0.1); border-radius: 48px; backdrop-filter: blur(10px); }
-.icon-circle { width: 64px; height: 64px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--waymo-blue); margin-bottom: 2rem; }
+.mission-card-waymo { padding: 3rem; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; backdrop-filter: blur(10px); }
+.icon-circle { width: 58px; height: 58px; background: rgba(0, 125, 130, 0.22); border: 1px solid rgba(94, 234, 212, 0.3); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #5eead4; margin-bottom: 1.5rem; }
 .mission-card-waymo h3 { font-size: 2rem; margin-bottom: 1rem; }
 .mission-card-waymo p { font-size: 1.1rem; opacity: 0.9; }
 

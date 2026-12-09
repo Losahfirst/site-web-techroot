@@ -30,7 +30,7 @@ export const useCases = [
     ],
     linkedSolutions: [
       { name: "BoostCamp", desc: "ERP de gestion de camp de vie & JMP", to: "/solutions/boostcamp" },
-      { name: "FullTrack", desc: "Suivi GPS flotte & contrôle carburant", to: "/solutions/fulltrack" }
+      { name: "FuelTrack", desc: "Gestion stations-service, pompes & cuves", to: "/solutions/fueltrack" }
     ]
   },
   {
@@ -101,10 +101,10 @@ export const useCases = [
   },
   {
     slug: "sante-hse-entreprise",
-    domain: "Santé & HSE",
+    domain: "Santé & Milieu Pro",
     tagColor: "#0d5ea6",
     readTime: "3 min",
-    title: "Centraliser les consultations, visites HSE et la cartographie des pathologies en entreprise",
+    title: "Centraliser les consultations, la médecine du travail et la cartographie des pathologies en entreprise",
     image: "/images/promed/dashboard.jpg",
     imageCaption: "Cartographie anatomique interactive des pathologies et courbes d'évolution dans Promed.",
     summary: "Digitalisation complète des infirmeries et centres médicaux d'entreprise avec Promed et Promed Borne pour une prévention santé proactive.",
@@ -125,45 +125,45 @@ export const useCases = [
     results: [
       "Prise en charge patient plus rapide et historique médical immédiatement accessible",
       "Veille épidémiologique visuelle (paludisme, respiratoire, cardio, traumatologie...)",
-      "Suivi rigoureux de la conformité HSE (visites médicales et campagnes de vaccination)",
+      "Suivi rigoureux de la médecine du travail (visites d’embauche, aptitudes et vaccinations)",
       "Exports PDF périodiques prêts pour la direction et la médecine du travail"
     ],
     linkedSolutions: [
-      { name: "Promed", desc: "Logiciel de gestion médicale & GCME", to: "/solutions/promed" },
-      { name: "Promed Borne", desc: "Borne de santé connectée", to: "/hardware/promed-borne" }
+      { name: "Promed", desc: "Solutions & logiciels biomédicaux", to: "/promed" },
+      { name: "Promed Borne", desc: "Borne de santé connectée Promed", to: "/hardware/promed-borne" }
     ]
   },
   {
     slug: "petrole-gaz-flottes",
-    domain: "Pétrole, Gaz & Flottes",
+    domain: "Stations-Service & Carburant",
     tagColor: "#0f766e",
     readTime: "3 min",
-    title: "Contrôler la consommation de carburant et sécuriser les flottes d'engins lourds en zone isolée",
+    title: "Automatiser les pompes, jauger les cuves et éliminer les écarts en station-service",
     image: "/images/usecases/petrole-carburant.jpg",
-    imageCaption: "Stations skid diesel et essence connectées pour le contrôle carburant sur sites isolés.",
-    summary: "Télématique GPS, sondes carburant haute précision et pompes digitales connectées pour éliminer les pertes carburant.",
+    imageCaption: "Stations-service et pompes digitales connectées pour le suivi des cuves et des ventes.",
+    summary: "Télé-relève des pompes digitales, sondes de cuves haute précision et gestion des shifts en temps réel pour sécuriser chaque litre vendu.",
     metrics: [
-      { value: "-25 %", label: "Pertes carburant évitées" },
-      { value: "24/7", label: "Alertes anti-siphonnage" },
-      { value: "RFID", label: "Contrôle par véhicule" }
+      { value: "-25 %", label: "Écarts de stock évités" },
+      { value: "24/7", label: "Suivi cuves & pompes" },
+      { value: "100 %", label: "Clôtures automatisées" }
     ],
     challenge:
-      "Dans les secteurs minier, pétrolier et BTP, le carburant représente l'un des premiers postes de coût. Les écarts de cuves, siphonnages et trajets non contrôlés pèsent lourdement sur la rentabilité.",
+      "En station-service et sur les dépôts carburant, les relevés manuels d'index, les erreurs de clôture de shift et les écarts entre livraisons cuves et volumes vendus pèsent directement sur les marges.",
     solution:
-      "Déploiement de FullTrack et FullTrack IoT : jaugeage électronique des cuves skid, pompes digitales avec identification RFID véhicule/chauffeur, boîtiers GPS et alertes anti-siphonnage instantanées.",
+      "Déploiement de FuelTrack et FuelTrack IoT : boîtiers de télé-relève sur les pompes digitales, jaugeage électronique des cuves, identification RFID des pompistes et réconciliation automatique des ventes.",
     gallery: [
-      { image: "/images/products/fulltrack/station-skid.jpg", caption: "Stations carburant industrielles skid équipées de capteurs de niveau connectés." },
-      { image: "/images/products/fulltrack/pompe-digitale.jpg", caption: "Distributeur digital connecté avec télé-relève automatique des volumes." }
+      { image: "/images/products/fueltrack/station-skid.jpg", caption: "Stations carburant et cuves équipées de sondes de jaugeage électronique connectées." },
+      { image: "/images/products/fueltrack/pompe-digitale.jpg", caption: "Pompe digitale connectée avec télé-relève automatique des index et des litres servis." }
     ],
     results: [
-      "Réconciliation automatique entre stocks cuves et litres distribués",
-      "Alerte immédiate en cas de baisse anormale ou soutirage non autorisé",
-      "Meilleure disponibilité des engins grâce au suivi de maintenance préventive",
-      "Reporting précis des coûts kilométriques et consommations par chantier"
+      "Réconciliation automatique entre stocks cuves, dépotages et litres distribués aux pompes",
+      "Clôtures de shifts rapides et fiables par pompiste et par pistolet",
+      "Alerte immédiate en cas de fuite, niveau bas ou écart anormal de stock",
+      "Pilotage consolidé de tout le réseau de stations depuis un tableau de bord unique"
     ],
     linkedSolutions: [
-      { name: "FullTrack", desc: "Plateforme GPS, flotte & carburant", to: "/solutions/fulltrack" },
-      { name: "FullTrack IoT", desc: "Stations skid & pompes connectées", to: "/hardware/fulltrack-iot" }
+      { name: "FuelTrack", desc: "Logiciel de gestion stations-service & pompes", to: "/solutions/fueltrack" },
+      { name: "FuelTrack IoT", desc: "Télé-relève pompes & sondes de cuves", to: "/hardware/fueltrack-iot" }
     ]
   },
   {

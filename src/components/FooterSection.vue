@@ -34,10 +34,10 @@
         <!-- Solutions Column -->
         <div class="footer-col">
           <h4>Solutions</h4>
-          <router-link to="/solutions/promed">Promed</router-link>
+          <router-link to="/promed">Promed</router-link>
           <router-link to="/solutions/boostcamp">BoostCamp</router-link>
           <router-link to="/solutions/syspoint">SysPoint</router-link>
-          <router-link to="/solutions/fulltrack">FullTrack</router-link>
+          <router-link to="/solutions/fueltrack">FuelTrack</router-link>
           <router-link to="/solutions/finira">Finira</router-link>
           <router-link to="/solutions/prodtrack">ProdTrack</router-link>
         </div>

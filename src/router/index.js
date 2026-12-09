@@ -13,6 +13,7 @@ import Login from '../pages/Login.vue'
 import LicenceCheckout from '../pages/LicenceCheckout.vue'
 import Account from '../pages/Account.vue'
 import Cloud from '../pages/Cloud.vue'
+import PromedExternalRedirect from '../pages/PromedExternalRedirect.vue'
 
 // Pôles
 import PoleHardware from '../pages/poles/Hardware.vue'
@@ -43,6 +44,16 @@ const routes = [
         name: 'Projects',
         component: Projects,
         meta: { title: 'Nos Solutions - TechRoot Group' }
+    },
+    {
+        path: '/promed',
+        name: 'PromedRedirect',
+        component: PromedExternalRedirect,
+        meta: { title: 'Redirection vers Promed...' }
+    },
+    {
+        path: '/solutions/promed',
+        redirect: '/promed'
     },
     {
         path: '/solutions/:slug',

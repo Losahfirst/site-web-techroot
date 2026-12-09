@@ -162,11 +162,11 @@ const positions = [
 section { padding: 100px 0; }
 
 .hero-section {
-  background-color: var(--waymo-dark);
-  min-height: 70vh;
+  background: linear-gradient(105deg, #0d131a 0%, #161f2c 55%, #1e293b 100%);
+  min-height: 62vh;
   display: flex;
   align-items: center;
-  padding-top: 140px;
+  padding: 136px 0 76px;
 }
 
 .hero-container {
@@ -202,18 +202,16 @@ section { padding: 100px 0; }
 
 .cta-circle-btn {
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
+  gap: 0.5rem;
+  padding: 0.85rem 1.8rem;
+  border-radius: 9999px;
   background: var(--waymo-blue);
   color: white;
   text-decoration: none;
   font-weight: 700;
-  font-size: 0.9rem;
-  transition: transform 0.3s;
+  font-size: 0.92rem;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .cta-circle-btn:hover { transform: scale(1.1); }

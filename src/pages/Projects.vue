@@ -29,7 +29,7 @@
           <router-link
             v-for="prod in flagshipProducts"
             :key="prod.slug"
-            :to="'/solutions/' + prod.slug"
+            :to="prod.slug === 'promed' ? '/promed' : '/solutions/' + prod.slug"
             class="flagship-card"
             
           >
@@ -234,11 +234,11 @@ const closeModal = () => {
 section { padding: 100px 0; }
 
 .hero-section {
-  background-color: var(--waymo-dark);
-  min-height: 70vh;
+  background: linear-gradient(105deg, #0d131a 0%, #161f2c 55%, #1e293b 100%);
+  min-height: 62vh;
   display: flex;
   align-items: center;
-  padding-top: 140px;
+  padding: 136px 0 76px;
 }
 
 .hero-container {
@@ -280,8 +280,10 @@ section { padding: 100px 0; }
 .projects-hero-img {
   width: 100%;
   max-width: 500px;
-  aspect-ratio: 1;
-  background-image: url('https://img.freepik.com/vecteurs-premium/ingenieur-multimetre-verifie-carte-mere_169241-818.jpg?semt=ais_hybrid&w=740&q=80');
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 24px 48px rgba(0,0,0,0.42);
+  background-image: url('/images/products/boostcamp/dashboard.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -312,9 +314,9 @@ section { padding: 100px 0; }
 }
 
 .filter-pill.active {
-  background: var(--waymo-blue);
+  background: #007d82;
   color: white;
-  border-color: var(--waymo-blue);
+  border-color: #007d82;
 }
 
 /* Grid */
@@ -451,7 +453,7 @@ section { padding: 100px 0; }
 
 .flagship-eyebrow {
   display: inline-block;
-  color: var(--waymo-blue);
+  color: #007d82;
   font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;

@@ -113,7 +113,7 @@ export const products = [
   {
     slug: "promed",
     name: "Promed",
-    shortDesc: "Gestion médicale & centres de santé",
+    shortDesc: "Solutions biomédicales, logiciels & bornes",
     category: "Santé & HSE",
     heroTitleBefore: "Des consultations",
     heroTitleHighlight: "mieux organisées",
@@ -302,75 +302,75 @@ export const products = [
     sectors: ["Sièges Sociaux", "Sites Industriels", "Banques", "Zones Sécurisées"]
   },
   {
-    slug: "fulltrack",
-    name: "FullTrack",
-    shortDesc: "Suivi GPS, gestion de flotte & carburant",
-    category: "Flotte & Télématique",
-    heroTitleBefore: "Suivez chaque",
-    heroTitleHighlight: "véhicule & litre",
-    tagline: "Géolocalisation temps réel, contrôle carburant anti-siphonnage et maintenance.",
-    logo: "/images/products/logos/fulltrack.svg",
+    slug: "fueltrack",
+    name: "FuelTrack",
+    shortDesc: "Gestion stations-service, pompes & cuves",
+    category: "Stations-Service & Pompes",
+    heroTitleBefore: "Pilotez vos",
+    heroTitleHighlight: "stations & pompes",
+    tagline: "Télé-relève des pompes en temps réel, jaugeage électronique des cuves, gestion des shifts et réconciliation des ventes.",
+    logo: "/images/products/logos/fueltrack.svg",
     logoDarkBg: false,
-    heroImage: "/images/products/fulltrack/station-skid.jpg",
+    heroImage: "/images/products/fueltrack/station-skid.jpg",
     features: [
-      { icon: "my_location", title: "Suivi GPS 24/7", description: "Position live, vitesse, arrêts et historique complet des trajets." },
-      { icon: "local_gas_station", title: "Contrôle carburant", description: "Sondes haute précision, pleins et alertes anti-siphonnage immédiates." },
-      { icon: "fence", title: "Géofencing & HSE", description: "Zones autorisées, alertes de vitesse et coupure moteur à distance." },
-      { icon: "build_circle", title: "Maintenance préventive", description: "Rappels automatiques de vidanges, visites techniques et pièces." },
-      { icon: "analytics", title: "Rapports & Éco-conduite", description: "Scoring conducteurs, temps moteur et exports PDF/Excel." },
-      { icon: "sensors", title: "Capteurs IoT TechRoot", description: "Température chaîne du froid, badge conducteur RFID et engins lourds." }
+      { icon: "local_gas_station", title: "Contrôle des pompes en direct", description: "Télé-relève automatique des index, litres distribués et montants par pistolet." },
+      { icon: "water_drop", title: "Jaugeage électronique des cuves", description: "Suivi continu des niveaux gasoil/super, livraisons citernes et alertes de seuil." },
+      { icon: "badge", title: "Gestion des pompistes & shifts", description: "Ouverture et clôture de quarts, suivi des encaissements et tickets par pompiste." },
+      { icon: "gpp_maybe", title: "Réconciliation & anti-fraude", description: "Détection automatique des écarts cuves/pompes, fuites et soutirages anormaux." },
+      { icon: "receipt_long", title: "Cartes clients & bons carburant", description: "Gestion des comptes prépayés, badges RFID clients et facturation entreprise." },
+      { icon: "hub", title: "Supervision multi-stations", description: "Tableau de bord centralisé pour piloter l'ensemble de votre réseau à distance." }
     ],
     versions: [
       {
-        name: "FullTrack GPS", priceMonthly: 35000,
+        name: "Station Essentiel", priceMonthly: 45000,
         badge: "Essentiel",
-        subtitle: "Flottes légères & livraisons",
+        subtitle: "Station-service indépendante",
         features: [
-          "Localisation GPS temps réel",
-          "Relecture des trajets",
-          "Géofencing & alertes vitesse",
-          "Rapports kilométriques"
+          "Télé-relève des pompes & pistolets",
+          "Gestion des shifts et clôtures journalières",
+          "Suivi des encaissements & ventes",
+          "Rapports journaliers PDF / Excel"
         ]
       },
       {
-        name: "Fuel & Fleet", priceMonthly: 85000,
+        name: "Station Pro", priceMonthly: 95000,
         badge: "Populaire",
         featured: true,
-        subtitle: "Transport, BTP & distribution",
+        subtitle: "Stations à fort débit & dépôts",
         features: [
-          "Tout FullTrack GPS",
-          "Sondes carburant & anti-siphonnage",
-          "Carnet de maintenance préventive",
-          "Scoring d'éco-conduite"
+          "Tout Station Essentiel",
+          "Jaugeage électronique des cuves en direct",
+          "Réconciliation automatique stocks / ventes",
+          "Cartes clients & bons carburant RFID"
         ]
       },
       {
-        name: "Enterprise IoT", priceMonthly: 195000,
-        badge: "Industrie",
-        subtitle: "Mines, engins lourds & grands comptes",
+        name: "Réseau Multi-Stations", priceMonthly: 210000,
+        badge: "Entreprise",
+        subtitle: "Réseaux pétroliers & distributeurs",
         features: [
-          "Tout Fuel & Fleet",
-          "Engins lourds & groupes électrogènes",
-          "Capteurs IoT & RFID conducteur",
-          "API ERP / BoostCamp JMP"
+          "Tout Station Pro",
+          "Supervision consolidée multi-stations",
+          "Alertes anomalies & rupture de stock",
+          "Interconnexion comptable & API Finira"
         ]
       }
     ],
     screenshots: [
       {
-        shortTitle: "Station Skid",
-        title: "Stations carburant industrielles connectées",
-        description: "Suivi automatisé des cuves diesel et essence sur sites isolés.",
-        image: "/images/products/fulltrack/station-skid.jpg"
+        shortTitle: "Station & Cuves",
+        title: "Stations-service & cuves connectées",
+        description: "Suivi automatisé des niveaux de cuves gasoil et essence en temps réel.",
+        image: "/images/products/fueltrack/station-skid.jpg"
       },
       {
         shortTitle: "Pompe digitale",
-        title: "Distributeurs & contrôle des volumes",
-        description: "Télé-relève des litres distribués, identification véhicule et anti-fraude.",
-        image: "/images/products/fulltrack/pompe-digitale.jpg"
+        title: "Pompes digitales & télé-relève des ventes",
+        description: "Capture automatique des index, litres servis par pistolet et clôture des shifts.",
+        image: "/images/products/fueltrack/pompe-digitale.jpg"
       }
     ],
-    sectors: ["Logistique", "Flottes Minières", "BTP", "Distribution"]
+    sectors: ["Stations-Service", "Réseaux Pétroliers", "Dépôts Carburant", "Stations Privatives"]
   },
   {
     slug: "finira",

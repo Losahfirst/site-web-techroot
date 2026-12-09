@@ -21,10 +21,10 @@
               <span class="material-symbols-outlined mobile-dropdown-arrow" :class="{ 'rotate': mobileSolutionsOpen }">expand_more</span>
             </button>
             <div class="mobile-sub-menu" :class="{ 'show': mobileSolutionsOpen }">
-              <router-link to="/solutions/promed" class="mobile-sub-link" @click="closeMenus">Promed</router-link>
+              <router-link to="/promed" class="mobile-sub-link" @click="closeMenus">Promed</router-link>
               <router-link to="/solutions/boostcamp" class="mobile-sub-link" @click="closeMenus">BoostCamp</router-link>
               <router-link to="/solutions/syspoint" class="mobile-sub-link" @click="closeMenus">SysPoint</router-link>
-              <router-link to="/solutions/fulltrack" class="mobile-sub-link" @click="closeMenus">FullTrack</router-link>
+              <router-link to="/solutions/fueltrack" class="mobile-sub-link" @click="closeMenus">FuelTrack</router-link>
               <router-link to="/solutions/finira" class="mobile-sub-link" @click="closeMenus">Finira</router-link>
               <router-link to="/solutions/prodtrack" class="mobile-sub-link" @click="closeMenus">ProdTrack</router-link>
               <router-link to="/projets" class="mobile-sub-link mobile-sub-all" @click="closeMenus">Toutes nos solutions →</router-link>
@@ -159,7 +159,7 @@
                 </router-link>
                 <router-link to="/#hardware-iot" class="mega-item" @click="closeMenus">
                   <span class="material-symbols-outlined mega-item-icon">local_gas_station</span>
-                  <span>Stations FullTrack IoT</span>
+                  <span>Stations &amp; Pompes FuelTrack</span>
                 </router-link>
               </div>
 
@@ -186,10 +186,9 @@
 
               <div class="mega-group">
                 <span class="mega-group-label">SUITES MÉTIERS TECHROOT</span>
-                <router-link to="/solutions/promed" class="mega-item" @click="closeMenus">
+                <router-link to="/promed" class="mega-item" @click="closeMenus">
                   <span class="material-symbols-outlined mega-item-icon">monitor_heart</span>
-                  <span>Promed &amp; Promed Lite</span>
-                  <span class="mega-new-tag">NEW</span>
+                  <span>Promed</span>
                 </router-link>
                 <router-link to="/solutions/boostcamp" class="mega-item" @click="closeMenus">
                   <span class="material-symbols-outlined mega-item-icon">apartment</span>
@@ -199,9 +198,9 @@
                   <span class="material-symbols-outlined mega-item-icon">fingerprint</span>
                   <span>SysPoint</span>
                 </router-link>
-                <router-link to="/solutions/fulltrack" class="mega-item" @click="closeMenus">
-                  <span class="material-symbols-outlined mega-item-icon">my_location</span>
-                  <span>FullTrack</span>
+                <router-link to="/solutions/fueltrack" class="mega-item" @click="closeMenus">
+                  <span class="material-symbols-outlined mega-item-icon">local_gas_station</span>
+                  <span>FuelTrack</span>
                 </router-link>
                 <router-link to="/solutions/finira" class="mega-item" @click="closeMenus">
                   <span class="material-symbols-outlined mega-item-icon">account_balance_wallet</span>
@@ -220,16 +219,15 @@
 
             <!-- Column 3: Featured Software Cards -->
             <div class="mega-featured-col">
-              <router-link to="/solutions/promed" class="mega-feature-card" @click="closeMenus">
+              <router-link to="/promed" class="mega-feature-card" @click="closeMenus">
                 <div class="mega-feature-thumb light-thumb">
                   <img src="/images/products/logos/promed.jpg" alt="Promed" />
                 </div>
                 <div class="mega-feature-info">
                   <div class="mega-feature-head">
                     <strong>Promed</strong>
-                    <span class="mega-new-tag">NEW</span>
                   </div>
-                  <p>Gestion médicale, cartographie des pathologies et visites HSE.</p>
+                  <p>Logiciels médicaux, bornes de santé connectées et services biomédicaux.</p>
                 </div>
                 <span class="material-symbols-outlined mega-feature-chevron">chevron_right</span>
               </router-link>
@@ -335,7 +333,7 @@
                 </router-link>
                 <router-link to="/#cas-usage" class="mega-item" @click="closeMenus">
                   <span class="material-symbols-outlined mega-item-icon">local_shipping</span>
-                  <span>Pétrole, Gaz &amp; Flottes</span>
+                  <span>Stations-Service &amp; Carburant</span>
                 </router-link>
               </div>
 

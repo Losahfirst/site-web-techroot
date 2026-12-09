@@ -125,7 +125,7 @@
 }
 
 .legal-hero {
-  background-color: var(--waymo-dark);
+  background: linear-gradient(105deg, #0d131a 0%, #161f2c 55%, #1e293b 100%);
   padding: 150px 0 80px;
   color: white;
   text-align: center;
@@ -191,8 +191,8 @@
 .legal-icon-wrap {
   width: 52px;
   height: 52px;
-  background: rgba(255, 107, 0, 0.1);
-  color: var(--waymo-blue);
+  background: #eaf4f5;
+  color: #007d82;
   border-radius: 16px;
   display: flex;
   align-items: center;

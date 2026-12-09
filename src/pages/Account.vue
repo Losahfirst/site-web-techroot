@@ -88,7 +88,7 @@
         <div v-else class="empty-licenses">
           <span class="material-symbols-outlined">vpn_key</span>
           <h3>Aucune licence active pour le moment</h3>
-          <p>Choisissez une solution TechRoot (BoostCamp, Promed, SysPoint, FullTrack, Finira, ProdTrack) et activez votre licence en ligne.</p>
+          <p>Choisissez une solution TechRoot (BoostCamp, Promed, SysPoint, FuelTrack, Finira, ProdTrack) et activez votre licence en ligne.</p>
           <router-link to="/licence" class="acc-btn-primary">
             Acheter ma première licence
           </router-link>
